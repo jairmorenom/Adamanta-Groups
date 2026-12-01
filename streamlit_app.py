@@ -1031,25 +1031,56 @@ elif pagina == "Planear sesión":
         st.stop()
 
     bloque, nombre_bloque = obtener_bloque(semana)
+        fila_semana = (
+        df_distribucion[
+            df_distribucion[
+                "Semana"
+            ]
+            ==
+            semana
+        ]
+    )
 
-    fila_semana = df_distribucion[
-        df_distribucion["Semana"] == semana
-    ]
-    columna_sesion = f"Sesión {sesion}"
-        if fila_semana.empty or columna_sesion not in df_distribucion.columns:
-        st.error("No se encontró la sesión programada.")
+
+    columna_sesion = (
+        f"Sesión {sesion}"
+    )
+
+
+    if (
+        fila_semana.empty
+        or
+        columna_sesion
+        not in df_distribucion.columns
+    ):
+
+        st.error(
+            "No se encontró la sesión programada."
+        )
+
         st.stop()
 
+
     tipo_sesion = limpiar_texto(
-        fila_semana.iloc[0][columna_sesion]
+        fila_semana
+        .iloc[0][
+            columna_sesion
+        ]
     )
+
 
     st.info(
-        f"Bloque {bloque} · {nombre_bloque} · "
-        f"Semana {semana} · Sesión {sesion}"
+        f"Bloque {bloque} · "
+        f"{nombre_bloque} · "
+        f"Semana {semana} · "
+        f"Sesión {sesion}"
     )
-    st.metric("Tipo de sesión", tipo_sesion)
 
+
+    st.metric(
+        "Tipo de sesión",
+        tipo_sesion
+    )
     # =====================================================
     # LEER LISTA DE EJERCICIOS
     # =====================================================
