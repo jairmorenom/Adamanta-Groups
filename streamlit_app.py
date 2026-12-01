@@ -1030,8 +1030,12 @@ elif pagina == "Planear sesión":
         st.info("Selecciona una semana y una sesión para comenzar.")
         st.stop()
 
-    bloque, nombre_bloque = obtener_bloque(semana)
-        fila_semana = (
+        bloque, nombre_bloque = obtener_bloque(
+        semana
+    )
+
+
+    fila_semana = (
         df_distribucion[
             df_distribucion[
                 "Semana"
@@ -1040,7 +1044,6 @@ elif pagina == "Planear sesión":
             semana
         ]
     )
-
 
     columna_sesion = (
         f"Sesión {sesion}"
@@ -1581,16 +1584,20 @@ elif pagina == "Planear sesión":
                         hide_index=True,
                     )
 
-                    niveles_altos = sum(
+                                        niveles_altos = sum(
                         1
                         for datos in carga_por_zona.values()
                         if datos["Nivel"] == "ALTA"
                     )
-                                        niveles_medios = sum(
+
+
+                    niveles_medios = sum(
                         1
                         for datos in carga_por_zona.values()
                         if datos["Nivel"] == "MEDIA"
                     )
+
+
                     niveles_bajos = sum(
                         1
                         for datos in carga_por_zona.values()
