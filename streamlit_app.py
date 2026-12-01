@@ -1529,6 +1529,162 @@ def guardar_historial(
     return "creado"
 
 # =========================================================
+# GUARDAR ASISTENCIA
+# =========================================================
+
+def guardar_asistencia(
+    fecha,
+    semana,
+    sesion,
+    grupo,
+    alumno,
+    estado
+):
+
+    valores = sheets_get(
+        "'Asistencia'!A:F"
+    )
+
+
+    nueva_fila = [
+        str(fecha),
+        int(semana),
+        int(sesion),
+        str(grupo),
+        str(alumno),
+        str(estado),
+    ]
+
+
+    fila_encontrada = None
+
+
+    for numero_fila, fila in enumerate(
+        valores[1:],
+        start=2
+    ):
+
+        if len(fila) < 5:
+            continue
+
+
+        fecha_existente = (
+            str(
+                fila[0]
+            )
+            .strip()
+        )
+
+
+        try:
+
+            semana_existente = int(
+                float(
+                    fila[1]
+                )
+            )
+
+
+            sesion_existente = int(
+                float(
+                    fila[2]
+                )
+            )
+
+
+        except (
+            ValueError,
+            TypeError
+        ):
+
+            continue
+
+
+        grupo_existente = (
+            str(
+                fila[3]
+            )
+            .strip()
+            .lower()
+        )
+
+
+        alumno_existente = (
+            str(
+                fila[4]
+            )
+            .strip()
+            .lower()
+        )
+
+
+        if (
+            fecha_existente
+            ==
+            str(fecha).strip()
+
+            and
+
+            semana_existente
+            ==
+            int(semana)
+
+            and
+
+            sesion_existente
+            ==
+            int(sesion)
+
+            and
+
+            grupo_existente
+            ==
+            str(grupo)
+            .strip()
+            .lower()
+
+            and
+
+            alumno_existente
+            ==
+            str(alumno)
+            .strip()
+            .lower()
+        ):
+
+            fila_encontrada = (
+                numero_fila
+            )
+
+            break
+
+
+    if fila_encontrada:
+
+        sheets_update(
+            (
+                "'Asistencia'!"
+                f"A{fila_encontrada}:F{fila_encontrada}"
+            ),
+            [
+                nueva_fila
+            ]
+        )
+
+        return "actualizado"
+
+
+    sheets_append(
+        "'Asistencia'!A:F",
+        [
+            nueva_fila
+        ]
+    )
+
+
+    return "creado"
+
+# =========================================================
 # CLASIFICAR ESTADO
 # =========================================================
 
