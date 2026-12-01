@@ -1486,7 +1486,7 @@ elif pagina == "Planear sesión":
                         series = col1_f.number_input(
                             "Series",
                             min_value=1,
-                            max_value=4,
+                            max_value=20,
                             value=3,
                             step=1,
                             key=f"series_fisico_{semana}_{sesion}_{i}",
@@ -2249,7 +2249,7 @@ elif pagina == "Asistencia":
         sesion_asistencia = st.number_input(
             "Sesión",
             min_value=1,
-            max_value=20,
+            max_value=4,
             value=1,
             step=1,
         )
