@@ -3333,7 +3333,6 @@ try:
 
         claves_limpiar = [
             "sesion_planificada",
-            "sesion_lista_para_registrar",
             "vista_coach_resumen",
         ]
 
@@ -3513,59 +3512,441 @@ df_distribucion[
 if pagina == "Inicio":
 
     st.title(
-        "ADAMANTA"
+        "ADAMANTA GROUPS"
     )
 
     st.subheader(
-        "Sistema de planificación y seguimiento"
+        "Generador de sesiones y asistencia"
     )
 
     st.caption(
-        "Planificación · Carga · Seguimiento · Alertas"
+        "Planificación · Acondicionamiento físico · Asistencia"
     )
 
     st.divider()
 
 
-    col1, col2, col3 = st.columns(
-        3
+    # =====================================================
+    # DATOS GENERALES
+    # =====================================================
+
+    total_alumnos = len(
+        df_alumnos_grupo
+    )
+
+
+    sesiones_registradas = 0
+
+    asistencia_promedio = 0.0
+
+    ultima_asistencia = "-"
+
+    ultima_fecha = "-"
+
+
+    # =====================================================
+    # LEER ASISTENCIA
+    # =====================================================
+
+    try:
+
+        df_asistencia_inicio = leer_hoja(
+            "Asistencia"
+        )
+
+
+        columnas_necesarias = [
+            "Fecha",
+            "Semana",
+            "Sesión",
+            "Grupo",
+            "Alumno",
+            "Estado",
+        ]
+
+
+        if all(
+            columna in df_asistencia_inicio.columns
+            for columna in columnas_necesarias
+        ):
+
+            # =============================================
+            # LIMPIAR
+            # =============================================
+
+            df_asistencia_inicio[
+                "Grupo"
+            ] = (
+                df_asistencia_inicio[
+                    "Grupo"
+                ]
+                .astype(str)
+                .str.strip()
+            )
+
+
+            df_asistencia_inicio[
+                "Estado"
+            ] = (
+                df_asistencia_inicio[
+                    "Estado"
+                ]
+                .astype(str)
+                .str.strip()
+            )
+
+
+            # =============================================
+            # FILTRAR GRUPO
+            # =============================================
+
+            df_asistencia_inicio = (
+                df_asistencia_inicio[
+                    df_asistencia_inicio[
+                        "Grupo"
+                    ]
+                    .str.lower()
+                    ==
+                    str(
+                        grupo_seleccionado
+                    )
+                    .strip()
+                    .lower()
+                ]
+                .copy()
+            )
+
+
+            if not df_asistencia_inicio.empty:
+
+                # =========================================
+                # PRESENTES
+                # =========================================
+
+                df_asistencia_inicio[
+                    "Presente"
+                ] = (
+                    df_asistencia_inicio[
+                        "Estado"
+                    ]
+                    .str.lower()
+                    ==
+                    "presente"
+                ).astype(int)
+
+
+                total_registros = len(
+                    df_asistencia_inicio
+                )
+
+
+                total_presentes = int(
+                    df_asistencia_inicio[
+                        "Presente"
+                    ]
+                    .sum()
+                )
+
+
+                asistencia_promedio = (
+                    (
+                        total_presentes
+                        /
+                        total_registros
+                    )
+                    *
+                    100
+                    if total_registros
+                    else 0
+                )
+
+
+                # =========================================
+                # SESIONES ÚNICAS
+                # =========================================
+
+                sesiones_unicas = (
+                    df_asistencia_inicio[
+                        [
+                            "Fecha",
+                            "Semana",
+                            "Sesión",
+                        ]
+                    ]
+                    .drop_duplicates()
+                )
+
+
+                sesiones_registradas = len(
+                    sesiones_unicas
+                )
+
+
+                # =========================================
+                # IDENTIFICAR ÚLTIMA SESIÓN
+                # =========================================
+
+                df_asistencia_inicio[
+                    "Fecha_dt"
+                ] = pd.to_datetime(
+                    df_asistencia_inicio[
+                        "Fecha"
+                    ],
+                    dayfirst=True,
+                    errors="coerce"
+                )
+
+
+                df_asistencia_inicio[
+                    "Semana_num"
+                ] = pd.to_numeric(
+                    df_asistencia_inicio[
+                        "Semana"
+                    ],
+                    errors="coerce"
+                )
+
+
+                df_asistencia_inicio[
+                    "Sesion_num"
+                ] = pd.to_numeric(
+                    df_asistencia_inicio[
+                        "Sesión"
+                    ],
+                    errors="coerce"
+                )
+
+
+                df_ordenado = (
+                    df_asistencia_inicio
+                    .sort_values(
+                        [
+                            "Fecha_dt",
+                            "Semana_num",
+                            "Sesion_num",
+                        ]
+                    )
+                )
+
+
+                ultima_fila = (
+                    df_ordenado
+                    .iloc[-1]
+                )
+
+
+                ultima_fecha = str(
+                    ultima_fila[
+                        "Fecha"
+                    ]
+                )
+
+
+                ultima_semana = (
+                    ultima_fila[
+                        "Semana"
+                    ]
+                )
+
+
+                ultima_sesion = (
+                    ultima_fila[
+                        "Sesión"
+                    ]
+                )
+
+
+                registros_ultima = (
+                    df_asistencia_inicio[
+                        (
+                            df_asistencia_inicio[
+                                "Fecha"
+                            ]
+                            .astype(str)
+                            ==
+                            str(
+                                ultima_fecha
+                            )
+                        )
+                        &
+                        (
+                            df_asistencia_inicio[
+                                "Semana"
+                            ]
+                            .astype(str)
+                            ==
+                            str(
+                                ultima_semana
+                            )
+                        )
+                        &
+                        (
+                            df_asistencia_inicio[
+                                "Sesión"
+                            ]
+                            .astype(str)
+                            ==
+                            str(
+                                ultima_sesion
+                            )
+                        )
+                    ]
+                )
+
+
+                presentes_ultima = int(
+                    registros_ultima[
+                        "Presente"
+                    ]
+                    .sum()
+                )
+
+
+                total_ultima = len(
+                    registros_ultima
+                )
+
+
+                porcentaje_ultima = (
+                    (
+                        presentes_ultima
+                        /
+                        total_ultima
+                    )
+                    *
+                    100
+                    if total_ultima
+                    else 0
+                )
+
+
+                ultima_asistencia = (
+                    f"{porcentaje_ultima:.1f}%"
+                )
+
+
+    except Exception:
+
+        pass
+
+
+    # =====================================================
+    # MÉTRICAS
+    # =====================================================
+
+    col1, col2, col3, col4 = st.columns(
+        4
     )
 
 
     col1.metric(
-        "Semanas programadas",
-        52
+        "Alumnos activos",
+        total_alumnos
     )
 
 
     col2.metric(
-        "Sesiones por semana",
-        4
+        "Sesiones registradas",
+        sesiones_registradas
     )
-    
+
+
     col3.metric(
-    "Alumnos",
-    len(
-        df_alumnos_grupo
+        "Asistencia promedio",
+        f"{asistencia_promedio:.1f}%"
     )
-)
-    
+
+
+    col4.metric(
+        "Última asistencia",
+        ultima_asistencia
+    )
+
 
     st.divider()
 
 
+    # =====================================================
+    # GRUPO ACTUAL
+    # =====================================================
+
     st.subheader(
-        "Alumnos"
+        grupo_seleccionado
     )
 
-    
+
+    st.caption(
+        f"Último registro de asistencia: {ultima_fecha}"
+    )
+
+
     st.dataframe(
-    df_alumnos_grupo[
-        ["Alumno"]
-    ],
-    use_container_width=True,
-    hide_index=True
-)
+        df_alumnos_grupo[
+            [
+                "Alumno"
+            ]
+        ],
+        use_container_width=True,
+        hide_index=True
+    )
+
+
+    # =====================================================
+    # SESIÓN PLANIFICADA ACTUAL
+    # =====================================================
+
+    plan_inicio = st.session_state.get(
+        "sesion_planificada"
+    )
+
+
+    if (
+        plan_inicio
+        and
+        plan_inicio.get(
+            "Grupo"
+        )
+        ==
+        grupo_seleccionado
+    ):
+
+        st.divider()
+
+        st.subheader(
+            "Sesión actual"
+        )
+
+
+        col_s1, col_s2, col_s3 = st.columns(
+            3
+        )
+
+
+        col_s1.metric(
+            "Semana",
+            plan_inicio.get(
+                "Semana",
+                "-"
+            )
+        )
+
+
+        col_s2.metric(
+            "Sesión",
+            plan_inicio.get(
+                "Sesión",
+                "-"
+            )
+        )
+
+
+        col_s3.metric(
+            "Tipo",
+            plan_inicio.get(
+                "Tipo",
+                "-"
+            )
+        )
 
 
 # =========================================================
@@ -6226,8 +6607,6 @@ elif pagina == "Resumen de sesión":
 
     # =====================================================
     # ORDEN OPERATIVO DE LA SESIÓN
-    # =====================================================
-
     st.subheader(
         "📝 Orden de la sesión"
     )
@@ -6248,8 +6627,7 @@ elif pagina == "Resumen de sesión":
             st.markdown(
                 """
                 **1. 🏋️ Acondicionamiento físico**  
-                **2. 🧗 Escalada**  
-                **3. 📊 Registrar sesión**
+                **2. 🧗 Escalada**
                 """
             )
 
@@ -6263,8 +6641,7 @@ elif pagina == "Resumen de sesión":
             st.markdown(
                 """
                 **1. 🧗 Escalada**  
-                **2. 🏋️ Acondicionamiento físico**  
-                **3. 📊 Registrar sesión**
+                **2. 🏋️ Acondicionamiento físico**
                 """
             )
 
@@ -6274,8 +6651,7 @@ elif pagina == "Resumen de sesión":
             st.markdown(
                 """
                 **1. 🧗 Escalada**  
-                **2. 🏋️ Acondicionamiento físico**  
-                **3. 📊 Registrar sesión**
+                **2. 🏋️ Acondicionamiento físico**
                 """
             )
 
@@ -6284,58 +6660,9 @@ elif pagina == "Resumen de sesión":
 
         st.markdown(
             """
-            **1. 🧗 Escalada**  
-            **2. 📊 Registrar sesión**
+            **1. 🧗 Escalada**
             """
         )
-
-
-    st.divider()
-
-
-    # =====================================================
-    # ESTADO DE LA SESIÓN
-    # =====================================================
-
-    st.subheader(
-        "Estado de la sesión"
-    )
-
-
-    if st.session_state.get(
-        "sesion_lista_para_registrar",
-        False
-    ):
-
-        st.success(
-            "✅ Esta sesión está marcada como lista "
-            "para realizarse y registrarse."
-        )
-
-
-    else:
-
-        if st.button(
-            "✅ Usar esta sesión",
-            type="primary",
-            use_container_width=True
-        ):
-
-            st.session_state[
-                "sesion_lista_para_registrar"
-            ] = True
-
-
-            st.success(
-                "Sesión confirmada. Ya está lista "
-                "para realizarse y después registrar "
-                "los resultados."
-            )
-
-
-            st.rerun()
-
-
     # =====================================================
     # RESUMEN FINAL PARA COACH
     # =====================================================
