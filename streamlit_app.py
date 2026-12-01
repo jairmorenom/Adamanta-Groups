@@ -1578,13 +1578,14 @@ elif pagina == "Planear sesión":
                             }
                         )
 
-                    st.dataframe(
+                                        st.dataframe(
                         pd.DataFrame(filas_carga),
                         use_container_width=True,
                         hide_index=True,
                     )
 
-                                        niveles_altos = sum(
+
+                    niveles_altos = sum(
                         1
                         for datos in carga_por_zona.values()
                         if datos["Nivel"] == "ALTA"
@@ -1604,12 +1605,31 @@ elif pagina == "Planear sesión":
                         if datos["Nivel"] == "BAJA"
                     )
 
-                    col_n1, col_n2, col_n3 = st.columns(3)
-                    col_n1.metric("Zonas ALTA", niveles_altos)
-                    col_n2.metric("Zonas MEDIA", niveles_medios)
-                    col_n3.metric("Zonas BAJA", niveles_bajos)
 
-                    st.markdown("### Recomendaciones para la escalada")
+                    col_n1, col_n2, col_n3 = st.columns(3)
+
+
+                    col_n1.metric(
+                        "Zonas ALTA",
+                        niveles_altos
+                    )
+
+
+                    col_n2.metric(
+                        "Zonas MEDIA",
+                        niveles_medios
+                    )
+
+
+                    col_n3.metric(
+                        "Zonas BAJA",
+                        niveles_bajos
+                    )
+
+
+                    st.markdown(
+                        "### Recomendaciones para la escalada"
+                    )
                     hay_alertas = False
 
                     for zona, datos in carga_por_zona.items():
