@@ -1565,23 +1565,38 @@ elif pagina == "Planear sesión":
                             f"{ejercicio['Carga externa']:.1f} kg · "
                             f"RPE {ejercicio['RPE objetivo']:.1f}"
                         )
+                        
+                        st.markdown(
+                        "### Carga física por zona"
+                    )
 
-                    st.markdown("### Carga física por zona")
 
                     filas_carga = []
+
+
                     for zona, datos in carga_por_zona.items():
+
                         filas_carga.append(
                             {
                                 "Zona": zona,
-                                "Carga": round(datos["Carga"], 1),
+                                "Carga": round(
+                                    datos["Carga"],
+                                    1
+                                ),
                                 "Nivel": datos["Nivel"],
                             }
                         )
 
-                                        st.dataframe(
-                        pd.DataFrame(filas_carga),
+
+                    df_carga_fisica_visual = pd.DataFrame(
+                        filas_carga
+                    )
+
+
+                    st.dataframe(
+                        df_carga_fisica_visual,
                         use_container_width=True,
-                        hide_index=True,
+                        hide_index=True
                     )
 
 
@@ -1606,7 +1621,9 @@ elif pagina == "Planear sesión":
                     )
 
 
-                    col_n1, col_n2, col_n3 = st.columns(3)
+                    col_n1, col_n2, col_n3 = st.columns(
+                        3
+                    )
 
 
                     col_n1.metric(
