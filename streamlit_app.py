@@ -16,6 +16,317 @@ st.set_page_config(
     page_icon="🧗",
     layout="wide",
 )
+# =========================================================
+# INTERFAZ MOBILE-FIRST
+# =========================================================
+
+st.markdown(
+    """
+    <style>
+
+    :root {
+        --adamanta-radius: 14px;
+        --adamanta-touch: 48px;
+    }
+
+    .block-container {
+        max-width: 1120px;
+        padding-top: 1rem;
+        padding-bottom: 6rem;
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+    }
+
+    h1, h2, h3, h4,
+    p, label,
+    [data-testid="stMarkdownContainer"],
+    [data-testid="stWidgetLabel"] {
+        word-break: normal !important;
+        overflow-wrap: break-word !important;
+        hyphens: none !important;
+    }
+
+    h1 {
+        font-size: clamp(1.8rem, 5vw, 2.6rem) !important;
+        line-height: 1.12 !important;
+    }
+
+    h2 {
+        font-size: clamp(1.35rem, 4vw, 1.9rem) !important;
+        line-height: 1.18 !important;
+    }
+
+    h3 {
+        font-size: clamp(1.12rem, 3.5vw, 1.45rem) !important;
+        line-height: 1.22 !important;
+    }
+
+    [data-testid="stHeadingWithActionElements"],
+    [data-testid="stHeadingWithActionElements"] h1,
+    [data-testid="stHeadingWithActionElements"] h2,
+    [data-testid="stHeadingWithActionElements"] h3 {
+        overflow: visible !important;
+        white-space: normal !important;
+        text-overflow: unset !important;
+    }
+
+    .stButton > button,
+    .stDownloadButton > button {
+        width: 100%;
+        min-height: var(--adamanta-touch);
+        border-radius: var(--adamanta-radius);
+        padding: .65rem .9rem;
+        white-space: normal !important;
+        line-height: 1.2 !important;
+        font-weight: 650;
+        touch-action: manipulation;
+    }
+
+    .stButton > button p,
+    .stDownloadButton > button p {
+        white-space: normal !important;
+        word-break: normal !important;
+        overflow-wrap: break-word !important;
+        text-align: center;
+        line-height: 1.15 !important;
+    }
+
+    div[data-baseweb="select"] > div,
+    input,
+    textarea {
+        min-height: 2.9rem;
+        font-size: 1rem !important;
+        border-radius: 12px !important;
+    }
+
+    [data-testid="stNumberInput"] button {
+        min-width: 2.8rem;
+        min-height: 2.8rem;
+    }
+
+    [data-testid="stWidgetLabel"] p {
+        white-space: normal !important;
+        line-height: 1.2 !important;
+    }
+
+    div[data-testid="stMetric"] {
+        width: 100%;
+        min-width: 0;
+        height: 100%;
+        padding: .75rem .8rem;
+        border: 1px solid rgba(128,128,128,.18);
+        border-radius: var(--adamanta-radius);
+    }
+
+    div[data-testid="stMetricLabel"] p {
+        white-space: normal !important;
+        word-break: normal !important;
+        overflow-wrap: break-word !important;
+        line-height: 1.15 !important;
+    }
+
+    div[data-testid="stMetricValue"] {
+        line-height: 1.05 !important;
+        white-space: normal !important;
+        overflow: visible !important;
+    }
+
+    [data-testid="stDataFrame"] {
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow: hidden;
+        border-radius: var(--adamanta-radius);
+    }
+
+    [data-testid="stDataFrame"] > div,
+    [data-testid="stDataFrame"] canvas {
+        max-width: 100% !important;
+    }
+
+    div[data-testid="stExpander"] {
+        border-radius: var(--adamanta-radius);
+        overflow: hidden;
+    }
+
+    div[data-testid="stExpander"] summary {
+        min-height: 3rem;
+    }
+
+    div[data-testid="stExpander"] summary p,
+    [data-testid="stAlert"] p {
+        white-space: normal !important;
+        overflow-wrap: break-word !important;
+        line-height: 1.2 !important;
+    }
+
+    [data-testid="stAlert"] {
+        border-radius: var(--adamanta-radius);
+    }
+
+    .st-key-nav_planear,
+    .st-key-nav_asistencia {
+        position: sticky;
+        bottom: .55rem;
+        z-index: 999;
+        padding: .55rem;
+        margin-top: 1rem;
+        border: 1px solid rgba(128,128,128,.20);
+        border-radius: 16px;
+        background: rgba(18,18,18,.90);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+    }
+
+    @media (prefers-color-scheme: light) {
+        .st-key-nav_planear,
+        .st-key-nav_asistencia {
+            background: rgba(255,255,255,.94);
+        }
+    }
+
+    @media (max-width: 768px) {
+
+        .block-container {
+            padding-top: 4.75rem !important;
+            padding-left: .85rem !important;
+            padding-right: .85rem !important;
+            padding-bottom: 6rem !important;
+        }
+
+        h1 {
+            font-size: 1.72rem !important;
+            line-height: 1.18 !important;
+            margin-top: 0 !important;
+            margin-bottom: .6rem !important;
+            white-space: normal !important;
+            overflow: visible !important;
+        }
+
+        h2 {
+            font-size: 1.35rem !important;
+            line-height: 1.22 !important;
+        }
+
+        h3 {
+            font-size: 1.12rem !important;
+            line-height: 1.25 !important;
+        }
+
+        p,
+        label,
+        [data-testid="stMarkdownContainer"] {
+            font-size: .95rem;
+            line-height: 1.35 !important;
+        }
+
+        div[data-testid="stHorizontalBlock"] {
+            flex-wrap: wrap !important;
+            gap: .55rem !important;
+        }
+
+        div[data-testid="stHorizontalBlock"]
+        > div[data-testid="stColumn"] {
+            flex: 1 1 calc(50% - .55rem) !important;
+            min-width: 145px !important;
+        }
+
+        div[data-testid="stMetric"] {
+            padding: .7rem .72rem;
+            min-height: 5.2rem;
+        }
+
+        div[data-testid="stMetricLabel"] p {
+            font-size: .76rem !important;
+        }
+
+        div[data-testid="stMetricValue"] {
+            font-size: 1.28rem !important;
+        }
+
+        .stButton > button,
+        .stDownloadButton > button {
+            min-height: 3rem;
+            font-size: .95rem;
+            padding: .55rem .7rem;
+        }
+
+        [data-testid="stDataFrame"] {
+            font-size: .82rem !important;
+            border-radius: 12px;
+        }
+    }
+
+    @media (max-width: 480px) {
+
+        .block-container {
+            padding-left: .7rem !important;
+            padding-right: .7rem !important;
+        }
+
+        h1 {
+            font-size: 1.58rem !important;
+        }
+
+        h2 {
+            font-size: 1.28rem !important;
+        }
+
+        h3 {
+            font-size: 1.08rem !important;
+        }
+
+        div[data-testid="stHorizontalBlock"]
+        > div[data-testid="stColumn"] {
+            flex: 1 1 100% !important;
+            min-width: 100% !important;
+        }
+
+        .st-key-nav_planear
+        div[data-testid="stHorizontalBlock"],
+        .st-key-nav_asistencia
+        div[data-testid="stHorizontalBlock"] {
+            flex-wrap: nowrap !important;
+        }
+
+        .st-key-nav_planear
+        div[data-testid="stHorizontalBlock"]
+        > div[data-testid="stColumn"],
+        .st-key-nav_asistencia
+        div[data-testid="stHorizontalBlock"]
+        > div[data-testid="stColumn"] {
+            flex: 1 1 50% !important;
+            min-width: 0 !important;
+        }
+
+        .st-key-nav_planear .stButton > button,
+        .st-key-nav_asistencia .stButton > button {
+            min-height: 3.1rem;
+            padding: .45rem .35rem;
+            font-size: .9rem;
+        }
+
+        div[data-testid="stMetric"] {
+            min-height: auto;
+            padding: .65rem .7rem;
+        }
+
+        div[data-testid="stMetricLabel"] p {
+            font-size: .78rem !important;
+        }
+
+        div[data-testid="stMetricValue"] {
+            font-size: 1.24rem !important;
+        }
+
+        [data-testid="stDataFrame"] {
+            max-width: calc(100vw - 1.4rem) !important;
+        }
+    }
+
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
 
 SPREADSHEET_ID = "1liLy4wqzh5-dx6TCAN7XF62Jx7TYfusbPwftT0B9kjA"
 SPREADSHEET_ID_FISICO = "1b08hMJJafom4jtrpF0yRxWMcohpR_AjhMpv9XCzmd4k"
@@ -2207,10 +2518,43 @@ elif pagina == "Acondicionamiento físico":
 # =========================================================
 
 elif pagina == "Asistencia":
+
     st.title("Asistencia")
-    st.caption(
-        "Registro y seguimiento de asistencia del grupo seleccionado."
+
+    pasos_asistencia = [
+        "Datos",
+        "Presentes",
+        "Confirmar",
+        "Historial",
+    ]
+
+    if "asistencia_paso" not in st.session_state:
+        st.session_state["asistencia_paso"] = 1
+
+    paso_asistencia = int(
+        st.session_state.get(
+            "asistencia_paso",
+            1
+        )
     )
+
+    paso_asistencia = max(
+        1,
+        min(
+            len(pasos_asistencia),
+            paso_asistencia
+        )
+    )
+
+    st.caption(
+        f"Paso {paso_asistencia} de {len(pasos_asistencia)} · "
+        f"{pasos_asistencia[paso_asistencia - 1]}"
+    )
+
+    st.progress(
+        paso_asistencia / len(pasos_asistencia)
+    )
+
 
     alumnos_asistencia = (
         df_alumnos_grupo["Alumno"]
@@ -2219,338 +2563,1134 @@ elif pagina == "Asistencia":
         .str.strip()
         .tolist()
     )
+
     alumnos_asistencia = [
         alumno
         for alumno in alumnos_asistencia
         if alumno
     ]
 
+
     if not alumnos_asistencia:
+
         st.warning(
-            f"No hay alumnos activos en {grupo_seleccionado}."
+            f"No hay alumnos activos en "
+            f"{grupo_seleccionado}."
         )
+
         st.stop()
 
-    col1, col2, col3 = st.columns(3)
 
-    with col1:
-        fecha_asistencia = st.date_input("Fecha")
+    # =====================================================
+    # PASO 1 · DATOS
+    # =====================================================
 
-    with col2:
+    if paso_asistencia == 1:
+
+        st.subheader(
+            "1. Datos de la sesión"
+        )
+
+
+        fecha_default = (
+            st.session_state.get(
+                "asistencia_fecha"
+            )
+        )
+
+
+        fecha_asistencia = st.date_input(
+            "Fecha",
+            value=(
+                fecha_default
+                if fecha_default is not None
+                else "today"
+            ),
+            key="_asistencia_fecha_widget",
+        )
+
+
+        semana_default = (
+            st.session_state.get(
+                "asistencia_semana",
+                int(
+                    fecha_asistencia
+                    .isocalendar()
+                    .week
+                ),
+            )
+        )
+
+
         semana_asistencia = st.number_input(
             "Semana",
             min_value=1,
             max_value=53,
-            value=int(fecha_asistencia.isocalendar().week),
+            value=int(
+                semana_default
+            ),
             step=1,
+            key="_asistencia_semana_widget",
         )
 
-    with col3:
+
+        sesion_default = (
+            st.session_state.get(
+                "asistencia_sesion",
+                1,
+            )
+        )
+
+
         sesion_asistencia = st.number_input(
             "Sesión",
             min_value=1,
             max_value=4,
-            value=1,
+            value=int(
+                sesion_default
+            ),
             step=1,
+            key="_asistencia_sesion_widget",
         )
 
-    st.divider()
-    st.subheader("Alumnos presentes")
-    st.caption(
-        "Todos aparecen seleccionados por defecto. "
-        "Quita de la lista a los alumnos ausentes."
-    )
 
-    presentes = st.multiselect(
-        "Selecciona a los alumnos presentes",
-        alumnos_asistencia,
-        default=alumnos_asistencia,
-        key=(
-            f"presentes_{grupo_seleccionado}_"
-            f"{fecha_asistencia}_{sesion_asistencia}"
-        ),
-    )
+        st.info(
+            f"{grupo_seleccionado} · "
+            f"{len(alumnos_asistencia)} "
+            f"alumnos activos"
+        )
 
-    presentes_set = set(presentes)
-    ausentes = [
-        alumno
-        for alumno in alumnos_asistencia
-        if alumno not in presentes_set
-    ]
 
-    total_alumnos = len(alumnos_asistencia)
-    total_presentes = len(presentes)
-    total_ausentes = len(ausentes)
+        with st.container(
+            key="nav_asistencia"
+        ):
 
-    porcentaje_sesion = (
-        total_presentes / total_alumnos * 100
-        if total_alumnos > 0
-        else 0
-    )
+            if st.button(
+                "Siguiente →",
+                type="primary",
+                use_container_width=True,
+                key="asistencia_next_1",
+            ):
 
-    col_r1, col_r2, col_r3, col_r4 = st.columns(4)
-    col_r1.metric("Alumnos", total_alumnos)
-    col_r2.metric("Presentes", total_presentes)
-    col_r3.metric("Ausentes", total_ausentes)
-    col_r4.metric("Asistencia", f"{porcentaje_sesion:.1f}%")
+                cambio_datos = (
+                    st.session_state.get(
+                        "asistencia_fecha"
+                    )
+                    !=
+                    fecha_asistencia
 
-    if ausentes:
-        st.warning("Ausentes: " + ", ".join(ausentes))
+                    or
+
+                    st.session_state.get(
+                        "asistencia_semana"
+                    )
+                    !=
+                    int(
+                        semana_asistencia
+                    )
+
+                    or
+
+                    st.session_state.get(
+                        "asistencia_sesion"
+                    )
+                    !=
+                    int(
+                        sesion_asistencia
+                    )
+                )
+
+
+                st.session_state[
+                    "asistencia_fecha"
+                ] = fecha_asistencia
+
+
+                st.session_state[
+                    "asistencia_semana"
+                ] = int(
+                    semana_asistencia
+                )
+
+
+                st.session_state[
+                    "asistencia_sesion"
+                ] = int(
+                    sesion_asistencia
+                )
+
+
+                if cambio_datos:
+
+                    st.session_state[
+                        "asistencia_presentes"
+                    ] = list(
+                        alumnos_asistencia
+                    )
+
+
+                st.session_state[
+                    "asistencia_paso"
+                ] = 2
+
+
+                st.rerun()
+
+
+    # =====================================================
+    # PASO 2 · PRESENTES
+    # =====================================================
+
+    elif paso_asistencia == 2:
+
+        fecha_asistencia = (
+            st.session_state.get(
+                "asistencia_fecha"
+            )
+        )
+
+
+        semana_asistencia = (
+            st.session_state.get(
+                "asistencia_semana"
+            )
+        )
+
+
+        sesion_asistencia = (
+            st.session_state.get(
+                "asistencia_sesion"
+            )
+        )
+
+
+        if (
+            fecha_asistencia is None
+            or
+            semana_asistencia is None
+            or
+            sesion_asistencia is None
+        ):
+
+            st.session_state[
+                "asistencia_paso"
+            ] = 1
+
+            st.rerun()
+
+
+        st.subheader(
+            "2. Alumnos presentes"
+        )
+
+
+        st.info(
+            f"{fecha_asistencia.strftime('%d/%m/%Y')} · "
+            f"Semana {semana_asistencia} · "
+            f"Sesión {sesion_asistencia}"
+        )
+
+
+        presentes_guardados = [
+            alumno
+            for alumno in
+            st.session_state.get(
+                "asistencia_presentes",
+                alumnos_asistencia,
+            )
+            if alumno in alumnos_asistencia
+        ]
+
+
+        presentes = st.multiselect(
+            "Presentes",
+            alumnos_asistencia,
+            default=presentes_guardados,
+            key="_asistencia_presentes_widget",
+        )
+
+
+        presentes_set = set(
+            presentes
+        )
+
+
+        ausentes = [
+            alumno
+            for alumno in alumnos_asistencia
+            if alumno not in presentes_set
+        ]
+
+
+        total_alumnos = len(
+            alumnos_asistencia
+        )
+
+
+        total_presentes = len(
+            presentes
+        )
+
+
+        total_ausentes = len(
+            ausentes
+        )
+
+
+        porcentaje_sesion = (
+            total_presentes
+            /
+            total_alumnos
+            *
+            100
+            if total_alumnos > 0
+            else 0
+        )
+
+
+        col_r1, col_r2 = st.columns(
+            2
+        )
+
+
+        col_r1.metric(
+            "Presentes",
+            total_presentes
+        )
+
+
+        col_r2.metric(
+            "Ausentes",
+            total_ausentes
+        )
+
+
+        col_r3, col_r4 = st.columns(
+            2
+        )
+
+
+        col_r3.metric(
+            "Alumnos",
+            total_alumnos
+        )
+
+
+        col_r4.metric(
+            "Asistencia",
+            f"{porcentaje_sesion:.1f}%"
+        )
+
+
+        if ausentes:
+
+            with st.expander(
+                "Ver ausentes",
+                expanded=False,
+            ):
+
+                for alumno in ausentes:
+
+                    st.write(
+                        f"• {alumno}"
+                    )
+
+
+        else:
+
+            st.success(
+                "✅ Asistencia completa."
+            )
+
+
+        with st.container(
+            key="nav_asistencia"
+        ):
+
+            col_back, col_next = (
+                st.columns(
+                    2
+                )
+            )
+
+
+            if col_back.button(
+                "← Atrás",
+                use_container_width=True,
+                key="asistencia_back_2",
+            ):
+
+                st.session_state[
+                    "asistencia_paso"
+                ] = 1
+
+                st.rerun()
+
+
+            if col_next.button(
+                "Siguiente →",
+                type="primary",
+                use_container_width=True,
+                key="asistencia_next_2",
+            ):
+
+                st.session_state[
+                    "asistencia_presentes"
+                ] = list(
+                    presentes
+                )
+
+
+                st.session_state[
+                    "asistencia_paso"
+                ] = 3
+
+
+                st.rerun()
+
+
+    # =====================================================
+    # PASO 3 · CONFIRMAR
+    # =====================================================
+
+    elif paso_asistencia == 3:
+
+        fecha_asistencia = (
+            st.session_state.get(
+                "asistencia_fecha"
+            )
+        )
+
+
+        semana_asistencia = (
+            st.session_state.get(
+                "asistencia_semana"
+            )
+        )
+
+
+        sesion_asistencia = (
+            st.session_state.get(
+                "asistencia_sesion"
+            )
+        )
+
+
+        presentes = (
+            st.session_state.get(
+                "asistencia_presentes",
+                [],
+            )
+        )
+
+
+        if (
+            fecha_asistencia is None
+            or
+            semana_asistencia is None
+            or
+            sesion_asistencia is None
+        ):
+
+            st.session_state[
+                "asistencia_paso"
+            ] = 1
+
+            st.rerun()
+
+
+        presentes_set = set(
+            presentes
+        )
+
+
+        ausentes = [
+            alumno
+            for alumno in alumnos_asistencia
+            if alumno not in presentes_set
+        ]
+
+
+        total_alumnos = len(
+            alumnos_asistencia
+        )
+
+
+        total_presentes = len(
+            presentes
+        )
+
+
+        total_ausentes = len(
+            ausentes
+        )
+
+
+        porcentaje_sesion = (
+            total_presentes
+            /
+            total_alumnos
+            *
+            100
+            if total_alumnos > 0
+            else 0
+        )
+
+
+        st.subheader(
+            "3. Confirmar asistencia"
+        )
+
+
+        st.info(
+            f"{fecha_asistencia.strftime('%d/%m/%Y')} · "
+            f"Semana {semana_asistencia} · "
+            f"Sesión {sesion_asistencia} · "
+            f"{grupo_seleccionado}"
+        )
+
+
+        col_c1, col_c2 = st.columns(
+            2
+        )
+
+
+        col_c1.metric(
+            "Presentes",
+            total_presentes
+        )
+
+
+        col_c2.metric(
+            "Ausentes",
+            total_ausentes
+        )
+
+
+        st.metric(
+            "Asistencia de la sesión",
+            f"{porcentaje_sesion:.1f}%"
+        )
+
+
+        with st.expander(
+            "Ver lista completa",
+            expanded=False,
+        ):
+
+            tabla_confirmacion = (
+                pd.DataFrame(
+                    {
+                        "Alumno":
+                            alumnos_asistencia,
+
+                        "Estado":
+                            [
+                                "Presente"
+                                if alumno
+                                in presentes_set
+                                else "Ausente"
+                                for alumno
+                                in alumnos_asistencia
+                            ],
+                    }
+                )
+            )
+
+
+            st.dataframe(
+                tabla_confirmacion,
+                use_container_width=True,
+                hide_index=True,
+            )
+
+
+        with st.container(
+            key="nav_asistencia"
+        ):
+
+            col_back, col_save = (
+                st.columns(
+                    2
+                )
+            )
+
+
+            if col_back.button(
+                "← Atrás",
+                use_container_width=True,
+                key="asistencia_back_3",
+            ):
+
+                st.session_state[
+                    "asistencia_paso"
+                ] = 2
+
+                st.rerun()
+
+
+            if col_save.button(
+                "💾 Guardar",
+                type="primary",
+                use_container_width=True,
+                key="asistencia_guardar",
+            ):
+
+                creados = 0
+                actualizados = 0
+                errores = []
+
+
+                fecha_texto = (
+                    fecha_asistencia.strftime(
+                        "%d/%m/%Y"
+                    )
+                )
+
+
+                with st.spinner(
+                    "Guardando asistencia..."
+                ):
+
+                    for alumno in (
+                        alumnos_asistencia
+                    ):
+
+                        estado = (
+                            "Presente"
+                            if alumno
+                            in presentes_set
+                            else "Ausente"
+                        )
+
+
+                        try:
+
+                            resultado = (
+                                guardar_asistencia(
+                                    fecha_texto,
+                                    int(
+                                        semana_asistencia
+                                    ),
+                                    int(
+                                        sesion_asistencia
+                                    ),
+                                    grupo_seleccionado,
+                                    alumno,
+                                    estado,
+                                )
+                            )
+
+
+                            if resultado == "creado":
+
+                                creados += 1
+
+
+                            elif (
+                                resultado
+                                ==
+                                "actualizado"
+                            ):
+
+                                actualizados += 1
+
+
+                        except Exception as error:
+
+                            errores.append(
+                                f"{alumno}: "
+                                f"{str(error)}"
+                            )
+
+
+                if errores:
+
+                    st.error(
+                        "Algunos registros no "
+                        "pudieron guardarse."
+                    )
+
+
+                    with st.expander(
+                        "Ver errores",
+                        expanded=True,
+                    ):
+
+                        for error in errores:
+
+                            st.write(
+                                f"• {error}"
+                            )
+
+
+                else:
+
+                    st.cache_data.clear()
+
+
+                    if creados:
+
+                        st.success(
+                            f"✅ {creados} "
+                            f"registros creados."
+                        )
+
+
+                    if actualizados:
+
+                        st.info(
+                            f"🔄 {actualizados} "
+                            f"registros actualizados."
+                        )
+
+
+                    st.success(
+                        "Asistencia guardada "
+                        "correctamente."
+                    )
+
+
+                    st.session_state[
+                        "asistencia_paso"
+                    ] = 4
+
+
+                    st.rerun()
+
+
+    # =====================================================
+    # PASO 4 · HISTORIAL
+    # =====================================================
+
     else:
-        st.success("✅ Asistencia completa.")
 
-    st.divider()
+        st.subheader(
+            "4. Historial"
+        )
 
-    if st.button(
-        "💾 Guardar asistencia",
-        type="primary",
-        use_container_width=True,
-    ):
-        creados = 0
-        actualizados = 0
-        errores = []
 
-        fecha_texto = fecha_asistencia.strftime("%d/%m/%Y")
+        try:
 
-        with st.spinner("Guardando asistencia..."):
-            for alumno in alumnos_asistencia:
-                estado = (
-                    "Presente"
-                    if alumno in presentes_set
-                    else "Ausente"
+            df_asistencia = leer_hoja(
+                "Asistencia"
+            )
+
+
+            columnas_asistencia = [
+                "Fecha",
+                "Semana",
+                "Sesión",
+                "Grupo",
+                "Alumno",
+                "Estado",
+            ]
+
+
+            columnas_faltantes = [
+                columna
+                for columna
+                in columnas_asistencia
+                if columna
+                not in df_asistencia.columns
+            ]
+
+
+            if columnas_faltantes:
+
+                st.error(
+                    "La hoja Asistencia no tiene "
+                    "todas las columnas necesarias."
                 )
 
-                try:
-                    resultado = guardar_asistencia(
-                        fecha_texto,
-                        int(semana_asistencia),
-                        int(sesion_asistencia),
-                        grupo_seleccionado,
-                        alumno,
-                        estado,
+
+                for columna in (
+                    columnas_faltantes
+                ):
+
+                    st.write(
+                        f"• {columna}"
                     )
 
-                    if resultado == "creado":
-                        creados += 1
-                    elif resultado == "actualizado":
-                        actualizados += 1
 
-                except Exception as error:
-                    errores.append(f"{alumno}: {str(error)}")
-
-        if creados:
-            st.success(f"✅ {creados} registros creados.")
-
-        if actualizados:
-            st.info(f"🔄 {actualizados} registros actualizados.")
-
-        if not errores:
-            st.success("Asistencia guardada correctamente.")
-            st.cache_data.clear()
-        else:
-            st.error("Algunos registros no pudieron guardarse.")
-            for error in errores:
-                st.write(f"• {error}")
-
-    # =====================================================
-    # HISTORIAL Y NIVEL DE ASISTENCIA
-    # =====================================================
-
-    st.divider()
-    st.subheader("Nivel de asistencia")
-    st.caption("Resumen acumulado del grupo seleccionado.")
-
-    try:
-        df_asistencia = leer_hoja("Asistencia")
-
-        columnas_asistencia = [
-            "Fecha",
-            "Semana",
-            "Sesión",
-            "Grupo",
-            "Alumno",
-            "Estado",
-        ]
-
-        columnas_faltantes = [
-            columna
-            for columna in columnas_asistencia
-            if columna not in df_asistencia.columns
-        ]
-
-        if columnas_faltantes:
-            st.error(
-                "La hoja Asistencia no tiene todas las columnas necesarias."
-            )
-            for columna in columnas_faltantes:
-                st.write(f"• {columna}")
-        else:
-            df_asistencia["Grupo"] = (
-                df_asistencia["Grupo"]
-                .astype(str)
-                .str.strip()
-            )
-            df_asistencia["Alumno"] = (
-                df_asistencia["Alumno"]
-                .astype(str)
-                .str.strip()
-            )
-            df_asistencia["Estado"] = (
-                df_asistencia["Estado"]
-                .astype(str)
-                .str.strip()
-            )
-            df_asistencia["Fecha"] = (
-                df_asistencia["Fecha"]
-                .apply(formatear_fecha_asistencia)
-            )
-
-            df_asistencia_grupo = (
-                df_asistencia[
-                    df_asistencia["Grupo"]
-                    .str.lower()
-                    == str(grupo_seleccionado).strip().lower()
-                ]
-                .copy()
-            )
-
-            if df_asistencia_grupo.empty:
-                st.info(
-                    "Todavía no hay registros de asistencia para "
-                    f"{grupo_seleccionado}."
-                )
             else:
-                df_asistencia_grupo["Presente"] = (
-                    df_asistencia_grupo["Estado"]
-                    .str.lower()
-                    .eq("presente")
-                    .astype(int)
-                )
 
-                sesiones_grupo = (
-                    df_asistencia_grupo[
-                        ["Fecha", "Semana", "Sesión"]
+                df_asistencia[
+                    "Grupo"
+                ] = (
+                    df_asistencia[
+                        "Grupo"
                     ]
-                    .drop_duplicates()
+                    .astype(str)
+                    .str.strip()
                 )
 
-                total_sesiones_grupo = len(sesiones_grupo)
-                total_registros = len(df_asistencia_grupo)
-                total_presentes_historial = int(
-                    df_asistencia_grupo["Presente"].sum()
+
+                df_asistencia[
+                    "Alumno"
+                ] = (
+                    df_asistencia[
+                        "Alumno"
+                    ]
+                    .astype(str)
+                    .str.strip()
                 )
 
-                asistencia_promedio = (
-                    total_presentes_historial / total_registros * 100
-                    if total_registros > 0
-                    else 0
+
+                df_asistencia[
+                    "Estado"
+                ] = (
+                    df_asistencia[
+                        "Estado"
+                    ]
+                    .astype(str)
+                    .str.strip()
                 )
 
-                col_a1, col_a2, col_a3 = st.columns(3)
-                col_a1.metric(
-                    "Sesiones registradas",
-                    total_sesiones_grupo,
-                )
-                col_a2.metric(
-                    "Alumnos con registros",
-                    df_asistencia_grupo["Alumno"].nunique(),
-                )
-                col_a3.metric(
-                    "Asistencia promedio",
-                    f"{asistencia_promedio:.1f}%",
-                )
 
-                st.divider()
-
-                resumen_asistencia = (
-                    df_asistencia_grupo
-                    .groupby("Alumno", as_index=False)
-                    .agg(
-                        Sesiones=("Estado", "count"),
-                        Presentes=("Presente", "sum"),
+                df_asistencia[
+                    "Fecha"
+                ] = (
+                    df_asistencia[
+                        "Fecha"
+                    ]
+                    .apply(
+                        formatear_fecha_asistencia
                     )
                 )
 
-                resumen_asistencia["Ausencias"] = (
-                    resumen_asistencia["Sesiones"]
-                    - resumen_asistencia["Presentes"]
-                )
 
-                resumen_asistencia["Asistencia %"] = (
-                    resumen_asistencia["Presentes"]
-                    / resumen_asistencia["Sesiones"]
-                    * 100
-                ).round(1)
-
-                def clasificar_asistencia(porcentaje):
-                    if porcentaje >= 85:
-                        return "🟢 Buena"
-                    if porcentaje >= 70:
-                        return "🟡 Atención"
-                    return "🔴 Baja"
-
-                resumen_asistencia["Nivel"] = (
-                    resumen_asistencia["Asistencia %"]
-                    .apply(clasificar_asistencia)
-                )
-
-                resumen_asistencia = (
-                    resumen_asistencia
-                    .sort_values(
-                        "Asistencia %",
-                        ascending=False,
-                    )
-                    .reset_index(drop=True)
-                )
-
-                st.subheader("Asistencia por alumno")
-                st.dataframe(
-                    resumen_asistencia[
-                        [
-                            "Alumno",
-                            "Sesiones",
-                            "Presentes",
-                            "Ausencias",
-                            "Asistencia %",
-                            "Nivel",
+                df_asistencia_grupo = (
+                    df_asistencia[
+                        df_asistencia[
+                            "Grupo"
                         ]
-                    ],
-                    use_container_width=True,
-                    hide_index=True,
-                )
-
-                st.divider()
-                st.subheader("Historial reciente")
-
-                df_historial_visual = (
-                    df_asistencia_grupo[
-                        [
-                            "Fecha",
-                            "Semana",
-                            "Sesión",
-                            "Alumno",
-                            "Estado",
-                        ]
+                        .str.lower()
+                        ==
+                        str(
+                            grupo_seleccionado
+                        )
+                        .strip()
+                        .lower()
                     ]
                     .copy()
                 )
 
-                df_historial_visual["Semana"] = pd.to_numeric(
-                    df_historial_visual["Semana"],
-                    errors="coerce",
-                )
-                df_historial_visual["Sesión"] = pd.to_numeric(
-                    df_historial_visual["Sesión"],
-                    errors="coerce",
-                )
 
-                st.dataframe(
-                    df_historial_visual.tail(30),
-                    use_container_width=True,
-                    hide_index=True,
-                )
+                if df_asistencia_grupo.empty:
 
-    except Exception as error:
-        st.error("No se pudo cargar el historial de asistencia.")
-        st.code(str(error))
-        
+                    st.info(
+                        "Todavía no hay registros "
+                        "de asistencia para "
+                        f"{grupo_seleccionado}."
+                    )
+
+
+                else:
+
+                    df_asistencia_grupo[
+                        "Presente"
+                    ] = (
+                        df_asistencia_grupo[
+                            "Estado"
+                        ]
+                        .str.lower()
+                        .eq(
+                            "presente"
+                        )
+                        .astype(int)
+                    )
+
+
+                    sesiones_grupo = (
+                        df_asistencia_grupo[
+                            [
+                                "Fecha",
+                                "Semana",
+                                "Sesión",
+                            ]
+                        ]
+                        .drop_duplicates()
+                    )
+
+
+                    total_sesiones_grupo = len(
+                        sesiones_grupo
+                    )
+
+
+                    total_registros = len(
+                        df_asistencia_grupo
+                    )
+
+
+                    total_presentes_historial = int(
+                        df_asistencia_grupo[
+                            "Presente"
+                        ]
+                        .sum()
+                    )
+
+
+                    asistencia_promedio = (
+                        total_presentes_historial
+                        /
+                        total_registros
+                        *
+                        100
+                        if total_registros > 0
+                        else 0
+                    )
+
+
+                    col_a1, col_a2 = (
+                        st.columns(
+                            2
+                        )
+                    )
+
+
+                    col_a1.metric(
+                        "Sesiones",
+                        total_sesiones_grupo,
+                    )
+
+
+                    col_a2.metric(
+                        "Alumnos",
+                        df_asistencia_grupo[
+                            "Alumno"
+                        ]
+                        .nunique(),
+                    )
+
+
+                    st.metric(
+                        "Asistencia promedio",
+                        f"{asistencia_promedio:.1f}%",
+                    )
+
+
+                    resumen_asistencia = (
+                        df_asistencia_grupo
+                        .groupby(
+                            "Alumno",
+                            as_index=False,
+                        )
+                        .agg(
+                            Sesiones=(
+                                "Estado",
+                                "count",
+                            ),
+                            Presentes=(
+                                "Presente",
+                                "sum",
+                            ),
+                        )
+                    )
+
+
+                    resumen_asistencia[
+                        "Ausencias"
+                    ] = (
+                        resumen_asistencia[
+                            "Sesiones"
+                        ]
+                        -
+                        resumen_asistencia[
+                            "Presentes"
+                        ]
+                    )
+
+
+                    resumen_asistencia[
+                        "Asistencia %"
+                    ] = (
+                        resumen_asistencia[
+                            "Presentes"
+                        ]
+                        /
+                        resumen_asistencia[
+                            "Sesiones"
+                        ]
+                        *
+                        100
+                    ).round(
+                        1
+                    )
+
+
+                    def clasificar_asistencia(
+                        porcentaje
+                    ):
+
+                        if porcentaje >= 85:
+
+                            return "🟢 Buena"
+
+
+                        if porcentaje >= 70:
+
+                            return "🟡 Atención"
+
+
+                        return "🔴 Baja"
+
+
+                    resumen_asistencia[
+                        "Nivel"
+                    ] = (
+                        resumen_asistencia[
+                            "Asistencia %"
+                        ]
+                        .apply(
+                            clasificar_asistencia
+                        )
+                    )
+
+
+                    resumen_asistencia = (
+                        resumen_asistencia
+                        .sort_values(
+                            "Asistencia %",
+                            ascending=False,
+                        )
+                        .reset_index(
+                            drop=True
+                        )
+                    )
+
+
+                    with st.expander(
+                        "Asistencia por alumno",
+                        expanded=True,
+                    ):
+
+                        st.dataframe(
+                            resumen_asistencia[
+                                [
+                                    "Alumno",
+                                    "Sesiones",
+                                    "Presentes",
+                                    "Ausencias",
+                                    "Asistencia %",
+                                    "Nivel",
+                                ]
+                            ],
+                            use_container_width=True,
+                            hide_index=True,
+                        )
+
+
+                    with st.expander(
+                        "Historial reciente",
+                        expanded=False,
+                    ):
+
+                        df_historial_visual = (
+                            df_asistencia_grupo[
+                                [
+                                    "Fecha",
+                                    "Semana",
+                                    "Sesión",
+                                    "Alumno",
+                                    "Estado",
+                                ]
+                            ]
+                            .copy()
+                        )
+
+
+                        df_historial_visual[
+                            "Semana"
+                        ] = pd.to_numeric(
+                            df_historial_visual[
+                                "Semana"
+                            ],
+                            errors="coerce",
+                        )
+
+
+                        df_historial_visual[
+                            "Sesión"
+                        ] = pd.to_numeric(
+                            df_historial_visual[
+                                "Sesión"
+                            ],
+                            errors="coerce",
+                        )
+
+
+                        st.dataframe(
+                            df_historial_visual.tail(
+                                30
+                            ),
+                            use_container_width=True,
+                            hide_index=True,
+                        )
+
+
+        except Exception as error:
+
+            st.error(
+                "No se pudo cargar el "
+                "historial de asistencia."
+            )
+
+            st.code(
+                str(
+                    error
+                )
+            )
+
+
+        with st.container(
+            key="nav_asistencia"
+        ):
+
+            col_back, col_new = (
+                st.columns(
+                    2
+                )
+            )
+
+
+            if col_back.button(
+                "← Confirmación",
+                use_container_width=True,
+                key="asistencia_back_4",
+            ):
+
+                st.session_state[
+                    "asistencia_paso"
+                ] = 3
+
+                st.rerun()
+
+
+            if col_new.button(
+                "Nueva asistencia",
+                type="primary",
+                use_container_width=True,
+                key="asistencia_nueva",
+            ):
+
+                for clave in [
+                    "asistencia_fecha",
+                    "asistencia_semana",
+                    "asistencia_sesion",
+                    "asistencia_presentes",
+                ]:
+
+                    st.session_state.pop(
+                        clave,
+                        None
+                    )
+
+
+                st.session_state[
+                    "asistencia_paso"
+                ] = 1
+
+
+                st.rerun()
