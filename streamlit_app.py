@@ -1027,13 +1027,26 @@ elif pagina == "Planear sesión":
         )
 
     if semana is None or sesion is None:
-        st.info("Selecciona una semana y una sesión para comenzar.")
+
+        st.info(
+            "Selecciona una semana y una sesión para comenzar."
+        )
+
         st.stop()
 
-        bloque, nombre_bloque = obtener_bloque(
+
+    # =====================================================
+    # BLOQUE
+    # =====================================================
+
+    bloque, nombre_bloque = obtener_bloque(
         semana
     )
 
+
+    # =====================================================
+    # SESIÓN PROGRAMADA
+    # =====================================================
 
     fila_semana = (
         df_distribucion[
@@ -1044,6 +1057,7 @@ elif pagina == "Planear sesión":
             semana
         ]
     )
+
 
     columna_sesion = (
         f"Sesión {sesion}"
