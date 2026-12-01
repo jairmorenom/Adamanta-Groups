@@ -1,2 +1,2 @@
-# adamanta-training-climbing
+# adamanta-climbing
 training for climbing
