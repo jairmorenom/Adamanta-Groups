@@ -7583,17 +7583,6 @@ elif pagina == "Asistencia":
                 error
             )
         )
-# =========================================================
-# REGISTRAR SESIÓN
-# =========================================================
-
-elif pagina == "Registrar sesión":
-
-    st.title("Registrar sesión")
-
-    plan = st.session_state.get(
-        "sesion_planificada"
-    )
 
 
     # =====================================================
