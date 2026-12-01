@@ -3319,10 +3319,7 @@ pagina = st.sidebar.radio(
         "Planear sesión",
         "Resumen de sesión",
         "Acondicionamiento físico",
-        "Registrar sesión",
-        "Seguimiento",
-        "Vista grupo",
-        "Alertas",
+        "Asistencia",
     ]
 )
 
